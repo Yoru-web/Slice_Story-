@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream-50 font-body text-cocoa-900 antialiased;
+  }
+
+  ::selection {
+    @apply bg-ember-400 text-cocoa-950;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-8 py-3.5 font-body text-sm font-bold uppercase tracking-widest text-cream-50 shadow-warm transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-warm-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-400 focus-visible:ring-offset-2 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-cocoa-900/80 bg-cream-50/80 px-8 py-3.5 font-body text-sm font-bold uppercase tracking-widest text-cocoa-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-cocoa-900 hover:text-cream-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-cocoa-900 focus-visible:ring-offset-2;
+  }
+
+  .section-tag {
+    @apply font-hand text-3xl text-ember-600;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
